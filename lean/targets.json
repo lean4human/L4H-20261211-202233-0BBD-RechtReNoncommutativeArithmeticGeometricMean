@@ -24,6 +24,30 @@
           "value": "该不等式问的是，先将有序乘积取平均再取欧几里得算子范数时，标量的算术–几何平均比较能否推广到半正定矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero length convention gives the identity on both sides. At length one both averages are identical. At full length the injective tuple space is the full set of permutations.",
+        "correspondence": {
+          "conclusion": "The Euclidean operator norm of the without replacement mean is at most the Euclidean operator norm of the with replacement mean.",
+          "correspondence": "Finite matrix indices reindex the paper’s labels, finite functions encode the ordered samples, and Mathlib’s scoped matrix norm identifies the Euclidean operator norm.",
+          "definitions": "The original product is a list product over the tuple positions. One average uses injective tuples and the factorial ratio. The other uses all tuples and the reciprocal power of the matrix count.",
+          "hypotheses": "The matrices are real symmetric positive semidefinite and have a common positive dimension. The matrix count is positive and the sample length is at most the matrix count.",
+          "reviewer": "site-review-V48LBRcWm3KZhxEsgFgC09aNIvMVPz9GbcuKg9zOzOk",
+          "scope": "The frozen proposition is the original first inequality. The second inequality uses quadratic products and is separately registered. The later Lai and Lim disproof applies to the first inequality.",
+          "source_statement": "Benjamin Recht and Christopher Ré’s first preprint, Section Three, Conjecture Three dot One, first inequality, on PDF page six, compares the operator norms of two expectations of ordered products."
+        },
+        "dependencies": "The frozen file imports Mathlib for matrices, finite sums, list products, the positive semidefinite predicate and the scoped Euclidean operator norm.",
+        "domains": "The count, dimension and length are independently quantified natural numbers. Entries and normalizing scalars are real. The real matrix predicate enforces symmetry and nonnegative quadratic forms.",
+        "evidence": {
+          "audit_sha256": "3295862e88ebc24d52c7b1c95882bd513cba6d0f6d9ac83483052df8842727fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a67ad8d46d9e6b3afcae8584ce483026382a6768638d00b7322ede56754894b"
+        },
+        "nonvacuity": "For any positive count and dimension the family of identity matrices satisfies the positivity assumption. Injective tuple samples exist for all allowed lengths.",
+        "preparer": "site-publication-20f977c0dabe66a9f25499a1c256c349ad8a2ae1",
+        "reviewer": "site-review-V48LBRcWm3KZhxEsgFgC09aNIvMVPz9GbcuKg9zOzOk",
+        "source_sha256": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241",
+        "target_digest": "be804ec8fd045e7364fa254e03fefc881fdba65089d40e89860b5eab6fe23719"
+      },
       "source": {
         "authors": [
           "Benjamin Recht",
@@ -35,7 +59,7 @@
         "revision": "20f977c0dabe66a9f25499a1c256c349ad8a2ae1",
         "sha256": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be804ec8fd045e7364fa254e03fefc881fdba65089d40e89860b5eab6fe23719"
     }
   }
