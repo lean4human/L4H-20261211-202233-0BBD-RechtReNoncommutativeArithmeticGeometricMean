@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202233-0BBD-RechtReNoncommutativeArithmeticGeometricMean",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $[n]=\\{1,\\ldots,n\\}$ and let $\\|B\\|_2=\\sup\\{\\|Bx\\|_2:x\\in\\mathbb{R}^d,\\ \\|x\\|_2=1\\}$ be the matrix operator norm induced by the Euclidean vector norm. Does the inequality below hold for every family in the assumptions?\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\n  \\sum_{\\substack{(i_1,\\ldots,i_k)\\in[n]^k\\\\i_1,\\ldots,i_k\\text{ pairwise distinct}}}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2\n\\le\n\\left\\|\\frac{1}{n^k}\n  \\sum_{(i_1,\\ldots,i_k)\\in[n]^k}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2 .\n$$\n\nThe left-hand side takes the norm of the average over ordered samples without replacement. The right-hand side takes the norm of the average over ordered samples with replacement. The matrix inside the norm on the right equals $\\bigl(\\frac{1}{n}\\sum_{i=1}^n A_i\\bigr)^k$.",
+          "title": "Recht–Ré Noncommutative Arithmetic–Geometric Mean Conjecture for Ordered Matrix Products",
+          "value": "The inequality asks whether the scalar arithmetic-geometric mean comparison extends to positive semidefinite matrices after averaging ordered products and taking the Euclidean operator norm."
+        },
+        "zh": {
+          "statement": "记 $[n]=\\{1,\\ldots,n\\}$，以 $\\|B\\|_2=\\sup\\{\\|Bx\\|_2:x\\in\\mathbb{R}^d,\\ \\|x\\|_2=1\\}$ 表示由向量欧几里得范数诱导的矩阵算子范数。对满足下列假设的每一组矩阵，以下不等式是否成立？\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\n  \\sum_{\\substack{(i_1,\\ldots,i_k)\\in[n]^k\\\\i_1,\\ldots,i_k\\text{ 两两不同}}}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2\n\\le\n\\left\\|\\frac{1}{n^k}\n  \\sum_{(i_1,\\ldots,i_k)\\in[n]^k}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2 .\n$$\n\n左边对无放回有序样本的矩阵乘积取平均，再取范数。右边对有放回有序样本的矩阵乘积取平均，再取范数。右边范数内的矩阵等于 $\\bigl(\\frac{1}{n}\\sum_{i=1}^n A_i\\bigr)^k$。",
+          "title": "Recht–Ré 有序矩阵乘积的非交换算术–几何平均猜想",
+          "value": "该不等式问的是，先将有序乘积取平均再取欧几里得算子范数时，标量的算术–几何平均比较能否推广到半正定矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Recht",
+          "Christopher Ré"
+        ],
+        "locator": "Section Three, Conjecture Three dot One, first inequality, Equation Three dot One, PDF page six. The two sampling averages are defined immediately before the conjecture.",
+        "path": "README.md",
+        "prior_credit": "Zehua Lai and Lek-Heng Lim refuted the first inequality in 2020 via the noncommutative Positivstellensatz and semidefinite programming. Their proof yields a counterexample with five factors sampled from five matrices in a common finite dimension that the paper leaves unspecified.",
+        "revision": "20f977c0dabe66a9f25499a1c256c349ad8a2ae1",
+        "sha256": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241"
+      },
+      "state": "preparing",
+      "target_digest": "be804ec8fd045e7364fa254e03fefc881fdba65089d40e89860b5eab6fe23719"
+    }
+  }
 }
