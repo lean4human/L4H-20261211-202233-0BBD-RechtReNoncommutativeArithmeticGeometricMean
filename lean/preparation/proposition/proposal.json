@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ and $d$ be positive integers and let $k$ be an integer with $0\\le k\\le n$. The matrices $A_1,\\ldots,A_n\\in\\mathbb{R}^{d\\times d}$ are real symmetric positive semidefinite. The empty product is the identity matrix $I_d$.",
+      "id": "domains-and-positivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n d k : ℕ) (A : Fin n → Matrix (Fin d) (Fin d) ℝ),\n    0 < n → 0 < d → k ≤ n → (∀ i, (A i).PosSemidef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[n]=\\{1,\\ldots,n\\}$ and let $\\|B\\|_2=\\sup\\{\\|Bx\\|_2:x\\in\\mathbb{R}^d,\\ \\|x\\|_2=1\\}$ be the matrix operator norm induced by the Euclidean vector norm. Does the inequality below hold for every family in the assumptions?",
+      "id": "euclidean-operator-norm",
+      "lean_fragment": "open scoped Matrix.Norms.L2Operator",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left\\|\\frac{(n-k)!}{n!}\n  \\sum_{\\substack{(i_1,\\ldots,i_k)\\in[n]^k\\\\i_1,\\ldots,i_k\\text{ pairwise distinct}}}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2",
+      "id": "ordered-matrix-product",
+      "lean_fragment": "noncomputable def rechtReOrderedProduct {n d k : ℕ}\n    (A : Fin n → Matrix (Fin d) (Fin d) ℝ) (indices : Fin k → Fin n) :\n    Matrix (Fin d) (Fin d) ℝ :=\n  (List.ofFn (fun j => A (indices j))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left\\|\\frac{(n-k)!}{n!}\n  \\sum_{\\substack{(i_1,\\ldots,i_k)\\in[n]^k\\\\i_1,\\ldots,i_k\\text{ pairwise distinct}}}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2",
+      "id": "without-replacement-average",
+      "lean_fragment": "noncomputable def rechtReWithoutReplacementMean {n d : ℕ}\n    (A : Fin n → Matrix (Fin d) (Fin d) ℝ) (k : ℕ) :\n    Matrix (Fin d) (Fin d) ℝ := by\n  classical\n  exact ((Nat.factorial (n - k) : ℝ) / (Nat.factorial n : ℝ)) •\n    Finset.univ.sum (fun indices : Fin k → Fin n =>\n      if Function.Injective indices then rechtReOrderedProduct A indices else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left\\|\\frac{1}{n^k}\n  \\sum_{(i_1,\\ldots,i_k)\\in[n]^k}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2 .\n$$\n\nThe left-hand side takes the norm of the average over ordered samples without replacement. The right-hand side takes the norm of the average over ordered samples with replacement. The matrix inside the norm on the right equals $\\bigl(\\frac{1}{n}\\sum_{i=1}^n A_i\\bigr)^k$.",
+      "id": "with-replacement-average",
+      "lean_fragment": "noncomputable def rechtReWithReplacementMean {n d : ℕ}\n    (A : Fin n → Matrix (Fin d) (Fin d) ℝ) (k : ℕ) :\n    Matrix (Fin d) (Fin d) ℝ :=\n  (((n : ℝ) ^ k)⁻¹) •\n    Finset.univ.sum (fun indices : Fin k → Fin n => rechtReOrderedProduct A indices)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[n]=\\{1,\\ldots,n\\}$ and let $\\|B\\|_2=\\sup\\{\\|Bx\\|_2:x\\in\\mathbb{R}^d,\\ \\|x\\|_2=1\\}$ be the matrix operator norm induced by the Euclidean vector norm. Does the inequality below hold for every family in the assumptions?\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\n  \\sum_{\\substack{(i_1,\\ldots,i_k)\\in[n]^k\\\\i_1,\\ldots,i_k\\text{ pairwise distinct}}}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2\n\\le\n\\left\\|\\frac{1}{n^k}\n  \\sum_{(i_1,\\ldots,i_k)\\in[n]^k}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2 .\n$$\n\nThe left-hand side takes the norm of the average over ordered samples without replacement. The right-hand side takes the norm of the average over ordered samples with replacement. The matrix inside the norm on the right equals $\\bigl(\\frac{1}{n}\\sum_{i=1}^n A_i\\bigr)^k$.",
+      "id": "inequality-direction-and-scope",
+      "lean_fragment": "/-- The first inequality in Recht and Ré's Conjecture 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n d k : ℕ) (A : Fin n → Matrix (Fin d) (Fin d) ℝ),\n    0 < n → 0 < d → k ≤ n → (∀ i, (A i).PosSemidef) →\n    ‖rechtReWithoutReplacementMean A k‖ ≤ ‖rechtReWithReplacementMean A k‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20f977c0dabe66a9f25499a1c256c349ad8a2ae1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the first of the two original inequalities, with independent quantification of the number of matrices, their dimension and the product length. It takes the Euclidean operator norm after forming each uniform average of ordered products.",
+      "credit": "Benjamin Recht and Christopher Ré proposed this comparison in the first version of their 2012 preprint. Zehua Lai and Lek-Heng Lim published a refutation in 2020 by applying the noncommutative Positivstellensatz and semidefinite programming to the case of five matrices and five factors. Their argument proves existence in a common finite dimension without specifying that dimension.",
+      "motivation": "In randomized algorithms such as incremental gradient descent, the expected ordered matrix products depend on whether a sample may repeat an index. Recht and Ré asked whether the Euclidean operator norm of the average without replacement is always at most that of the average with replacement.",
+      "statement": "Write $[n]=\\{1,\\ldots,n\\}$ and let $\\|B\\|_2=\\sup\\{\\|Bx\\|_2:x\\in\\mathbb{R}^d,\\ \\|x\\|_2=1\\}$ be the matrix operator norm induced by the Euclidean vector norm. Does the inequality below hold for every family in the assumptions?\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\n  \\sum_{\\substack{(i_1,\\ldots,i_k)\\in[n]^k\\\\i_1,\\ldots,i_k\\text{ pairwise distinct}}}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2\n\\le\n\\left\\|\\frac{1}{n^k}\n  \\sum_{(i_1,\\ldots,i_k)\\in[n]^k}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2 .\n$$\n\nThe left-hand side takes the norm of the average over ordered samples without replacement. The right-hand side takes the norm of the average over ordered samples with replacement. The matrix inside the norm on the right equals $\\bigl(\\frac{1}{n}\\sum_{i=1}^n A_i\\bigr)^k$.",
+      "title": "Recht–Ré Noncommutative Arithmetic–Geometric Mean Conjecture for Ordered Matrix Products"
+    },
+    "zh": {
+      "contribution": "Lean 目标表达原猜想的第一项不等式，分别量化矩阵个数、公共维数和乘积长度。两边各自对有序矩阵乘积作均匀平均，再计算欧几里得算子范数。",
+      "credit": "Benjamin Recht 与 Christopher Ré 在二〇一二年预印本第一版提出此猜想。Zehua Lai 与 Lek-Heng Lim 于二〇二〇年运用非交换正性定理和半定规划，以五个矩阵和五个因子的情形否证该式。其论证给出同一有限维数的反例的存在性，论文未指定该维数。",
+      "motivation": "在增量梯度下降等随机算法中，抽样能否重复选取同一指标会影响有序矩阵乘积的平均值。Recht 与 Ré 提问，无放回乘积平均值的欧几里得算子范数是否总不超过有放回乘积平均值的欧几里得算子范数。",
+      "statement": "记 $[n]=\\{1,\\ldots,n\\}$，以 $\\|B\\|_2=\\sup\\{\\|Bx\\|_2:x\\in\\mathbb{R}^d,\\ \\|x\\|_2=1\\}$ 表示由向量欧几里得范数诱导的矩阵算子范数。对满足下列假设的每一组矩阵，以下不等式是否成立？\n\n$$\n\\left\\|\\frac{(n-k)!}{n!}\n  \\sum_{\\substack{(i_1,\\ldots,i_k)\\in[n]^k\\\\i_1,\\ldots,i_k\\text{ 两两不同}}}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2\n\\le\n\\left\\|\\frac{1}{n^k}\n  \\sum_{(i_1,\\ldots,i_k)\\in[n]^k}\n  A_{i_1}\\cdots A_{i_k}\\right\\|_2 .\n$$\n\n左边对无放回有序样本的矩阵乘积取平均，再取范数。右边对有放回有序样本的矩阵乘积取平均，再取范数。右边范数内的矩阵等于 $\\bigl(\\frac{1}{n}\\sum_{i=1}^n A_i\\bigr)^k$。",
+      "title": "Recht–Ré 有序矩阵乘积的非交换算术–几何平均猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202233-0BBD-RechtReNoncommutativeArithmeticGeometricMean",
+  "review_scope": {
+    "boundary_cases": "The zero length convention gives the identity on both sides. At length one both averages are identical. At full length the injective tuple space is the full set of permutations.",
+    "correspondence": {
+      "conclusion": "The Euclidean operator norm of the without replacement mean is at most the Euclidean operator norm of the with replacement mean.",
+      "correspondence": "Finite matrix indices reindex the paper’s labels, finite functions encode the ordered samples, and Mathlib’s scoped matrix norm identifies the Euclidean operator norm.",
+      "definitions": "The original product is a list product over the tuple positions. One average uses injective tuples and the factorial ratio. The other uses all tuples and the reciprocal power of the matrix count.",
+      "hypotheses": "The matrices are real symmetric positive semidefinite and have a common positive dimension. The matrix count is positive and the sample length is at most the matrix count.",
+      "reviewer": "site-review-V48LBRcWm3KZhxEsgFgC09aNIvMVPz9GbcuKg9zOzOk",
+      "scope": "The frozen proposition is the original first inequality. The second inequality uses quadratic products and is separately registered. The later Lai and Lim disproof applies to the first inequality.",
+      "source_statement": "Benjamin Recht and Christopher Ré’s first preprint, Section Three, Conjecture Three dot One, first inequality, on PDF page six, compares the operator norms of two expectations of ordered products."
+    },
+    "dependencies": "The frozen file imports Mathlib for matrices, finite sums, list products, the positive semidefinite predicate and the scoped Euclidean operator norm.",
+    "domains": "The count, dimension and length are independently quantified natural numbers. Entries and normalizing scalars are real. The real matrix predicate enforces symmetry and nonnegative quadratic forms.",
+    "nonvacuity": "For any positive count and dimension the family of identity matrices satisfies the positivity assumption. Injective tuple samples exist for all allowed lengths.",
+    "preparer": "site-publication-20f977c0dabe66a9f25499a1c256c349ad8a2ae1",
+    "reviewer": "site-review-V48LBRcWm3KZhxEsgFgC09aNIvMVPz9GbcuKg9zOzOk",
+    "source_sha256": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241",
+    "target_digest": "be804ec8fd045e7364fa254e03fefc881fdba65089d40e89860b5eab6fe23719"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Recht",
+      "Christopher Ré"
+    ],
+    "locator": "Section Three, Conjecture Three dot One, first inequality, Equation Three dot One, PDF page six. The two sampling averages are defined immediately before the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Zehua Lai and Lek-Heng Lim refuted the first inequality in 2020 via the noncommutative Positivstellensatz and semidefinite programming. Their proof yields a counterexample with five factors sampled from five matrices in a common finite dimension that the paper leaves unspecified.",
+    "revision": "20f977c0dabe66a9f25499a1c256c349ad8a2ae1",
+    "sha256": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241"
+  },
+  "source_digest": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241",
+  "sources": {
+    "README.md": {
+      "sha256": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\nnoncomputable def rechtReOrderedProduct {n d k : ℕ}\n    (A : Fin n → Matrix (Fin d) (Fin d) ℝ) (indices : Fin k → Fin n) :\n    Matrix (Fin d) (Fin d) ℝ :=\n  (List.ofFn (fun j => A (indices j))).prod\n\nnoncomputable def rechtReWithoutReplacementMean {n d : ℕ}\n    (A : Fin n → Matrix (Fin d) (Fin d) ℝ) (k : ℕ) :\n    Matrix (Fin d) (Fin d) ℝ := by\n  classical\n  exact ((Nat.factorial (n - k) : ℝ) / (Nat.factorial n : ℝ)) •\n    Finset.univ.sum (fun indices : Fin k → Fin n =>\n      if Function.Injective indices then rechtReOrderedProduct A indices else 0)\n\nnoncomputable def rechtReWithReplacementMean {n d : ℕ}\n    (A : Fin n → Matrix (Fin d) (Fin d) ℝ) (k : ℕ) :\n    Matrix (Fin d) (Fin d) ℝ :=\n  (((n : ℝ) ^ k)⁻¹) •\n    Finset.univ.sum (fun indices : Fin k → Fin n => rechtReOrderedProduct A indices)\n\n/-- The first inequality in Recht and Ré's Conjecture 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n d k : ℕ) (A : Fin n → Matrix (Fin d) (Fin d) ℝ),\n    0 < n → 0 < d → k ≤ n → (∀ i, (A i).PosSemidef) →\n    ‖rechtReWithoutReplacementMean A k‖ ≤ ‖rechtReWithReplacementMean A k‖\n",
+    "state": "preparing",
+    "target_digest": "be804ec8fd045e7364fa254e03fefc881fdba65089d40e89860b5eab6fe23719"
+  },
+  "target_id": "proposition"
+}

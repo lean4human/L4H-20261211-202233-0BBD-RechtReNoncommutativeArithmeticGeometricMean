@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural numbers supply the nonnegative lower bound on length. At length zero both averages are the identity. Length equal to the number of matrices is allowed.",
+      "clause": "domains-and-positivity",
+      "conclusion": "These binders allow all admissible sizes and all such matrix families in the comparison of the two product averages.",
+      "definitions": "The finite matrix label type reindexes the paper’s labels from one through the number of matrices. The dimension label type indexes both rows and columns.",
+      "dependencies": "The matrix family, finite labels and positive semidefinite predicate use Mathlib definitions on real matrices.",
+      "hypotheses": "The number and dimension are positive, the length is at most the number of matrices, and every matrix is positive semidefinite. Over the reals this includes symmetry.",
+      "nonvacuity": "A family of identity matrices at any positive number and dimension supplies admissible inputs for every permitted length.",
+      "quantifiers": "The claim universally quantifies the number of matrices, their common dimension, the product length and each real matrix family of that shape.",
+      "scope_and_credit": "The assumptions follow Recht and Ré’s first inequality. The counterexample in the subsequent paper uses a permitted size and length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the induced norm is absolute value. In any positive dimension the induced norm of the identity is one.",
+      "clause": "euclidean-operator-norm",
+      "conclusion": "The comparison takes two operator norms of weighted matrix sums and therefore compares real numbers.",
+      "definitions": "The manuscript’s unit sphere supremum defines the Euclidean induced operator norm, selected by the scoped Mathlib matrix norm.",
+      "dependencies": "The scoped Mathlib instance supplies the matrix operator norm for the Euclidean vector norm on the finite real coordinate spaces.",
+      "hypotheses": "The underlying vectors are real and have the common positive dimension of the square matrices. Their length is the Euclidean vector norm.",
+      "nonvacuity": "Since the dimension is positive, a standard coordinate vector gives an element of the unit sphere used in the norm definition.",
+      "quantifiers": "The operator norm is applied to the two matrix averages for every choice of the universally quantified matrix family and sample length.",
+      "scope_and_credit": "Recht and Ré display the two norms outside the expectations. Lai and Lim identify the norm explicitly as the operator two norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list product of the empty tuple is the identity. At length one the list product is its unique factor.",
+      "clause": "ordered-matrix-product",
+      "conclusion": "The Lean product is the manuscript’s ordered multiplication of the factor indexed at the first position through the factor indexed at the last position.",
+      "definitions": "A finite function gives the tuple and the list constructor enumerates positions in increasing order. The list product multiplies in that order.",
+      "dependencies": "The ordered list product uses the square matrix monoid and associates the factors without permuting their order.",
+      "hypotheses": "All factors are square matrices of a common size. Injectivity restricts only the sample for the without replacement average.",
+      "nonvacuity": "With a positive number of labels there are ordered tuples in the full sample space, including the unique empty tuple at length zero.",
+      "quantifiers": "For every sample tuple of the given length, each position chooses a label from the finite index set of the same input family.",
+      "scope_and_credit": "The forward product corresponds to the product displayed in Recht and Ré’s first inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full length all retained tuples are permutations. At length zero the unique tuple is retained and the scalar weight is one.",
+      "clause": "without-replacement-average",
+      "conclusion": "The retained ordered matrix products are weighted uniformly to give the matrix inside the norm on the left of the manuscript.",
+      "definitions": "Injectivity is pairwise distinctness. The real factorial ratio is the reciprocal of the count of these ordered samples.",
+      "dependencies": "The helper uses finite summation and real scalar multiplication. Zero contributions for the noninjective functions have no effect on the sum.",
+      "hypotheses": "The length bound makes natural subtraction agree with ordinary nonnegative subtraction, and the natural factorial in the denominator has a positive real cast.",
+      "nonvacuity": "When the chosen length is at most the number of labels, an injective tuple exists, so the mean always has samples.",
+      "quantifiers": "For fixed admissible parameters the sum ranges over all ordered tuples of the stated length, retaining precisely the injective ones.",
+      "scope_and_credit": "The weight and sample space agree with Recht and Ré’s definition of the without replacement expectation immediately before their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty tuple gives the identity with weight one. At length one the result is the arithmetic mean of the input matrices.",
+      "clause": "with-replacement-average",
+      "conclusion": "By distributivity the sum of all ordered words with this weight equals the corresponding power of the arithmetic mean of the family.",
+      "definitions": "The weight is the reciprocal of the number of tuples, which is the number of labels raised to the sample length.",
+      "dependencies": "The helper uses the real inverse of a natural power after casting the base and uses all finite functions as the tuple enumeration.",
+      "hypotheses": "A positive number of labels makes the scalar denominator positive for every natural sample length.",
+      "nonvacuity": "The full tuple space is nonempty at every allowed length because there is a label available for each position.",
+      "quantifiers": "The sum includes each ordered tuple of the indicated length over the matrix labels, for every parameter choice of the universal claim.",
+      "scope_and_credit": "The formula matches both the with replacement definition and the arithmetic mean power identity stated after the first inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of one factor gives equality because the two samples agree. The explicit empty sample gives equality because each average is the identity.",
+      "clause": "inequality-direction-and-scope",
+      "conclusion": "The without replacement norm is at most the with replacement norm, in the direction displayed by Recht and Ré. The Lean proposition records this positive assertion.",
+      "definitions": "Each side takes the induced Euclidean operator norm of the corresponding ordered product average. The average on each side is a matrix.",
+      "dependencies": "The proposition depends on the two mean definitions and the scoped matrix norm. The source comparison is independent of the proof of its negation.",
+      "hypotheses": "The comparison is asserted under positivity of count and dimension, the sample length bound, and positive semidefiniteness of every input matrix.",
+      "nonvacuity": "Admissible families include repeated identity matrices, and the published refutation concerns admissible families with five input matrices and five factors.",
+      "quantifiers": "The proposition tests the displayed comparison for every admissible matrix family, with independently quantified count, dimension and length.",
+      "scope_and_credit": "Recht and Ré proposed the first inequality in their 2012 preprint. Lai and Lim’s later written refutation applies to it. The second inequality is separately posed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a67ad8d46d9e6b3afcae8584ce483026382a6768638d00b7322ede56754894b",
+  "repository": "lean4human/L4H-20261211-202233-0BBD-RechtReNoncommutativeArithmeticGeometricMean",
+  "reviewer_operation": "site-review-V48LBRcWm3KZhxEsgFgC09aNIvMVPz9GbcuKg9zOzOk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed manuscript states the first inequality of Recht and Ré’s Conjecture Three dot One. The reviewed clauses account for the independently quantified parameters, the matrix domain and positivity, the ordered product, the two complete sample spaces and their weights, and the Euclidean operator norm comparison in the original direction. The arithmetic mean power is an identity for the with replacement expression. The explicit zero length convention contributes an equality case. The second inequality is independently stated in the paper and has its own permanent problem number.",
+  "source_digest": "ed1002e78d45d1dfa494a2a3e0e078bb216d0b18938cd1f4e42fc9aaac9c8241",
+  "target_id": "proposition"
+}
